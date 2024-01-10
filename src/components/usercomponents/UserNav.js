@@ -9,6 +9,7 @@ import Overlay from "../Overlay";
 import Popover from "react-bootstrap/Popover";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import { BsFillPersonFill } from "react-icons/bs";
+
 function UserNav() {
   const user = JSON.parse(sessionStorage.getItem("user"));
   const authorImage = user ? `http://localhost:4000${user.image}` : img1;
@@ -92,6 +93,10 @@ function UserNav() {
               <Popover.Body>
                 {user ? (
                   <>
+                    <Link to="/addpost" className="write mobilewrite">
+                      <FaRegPenToSquare />
+                      <span>Write</span>
+                    </Link>
                     <Link to="/profile" className="popover-link">
                       <BsFillPersonFill /> Profile
                     </Link>
@@ -100,13 +105,22 @@ function UserNav() {
                     </Link>
                   </>
                 ) : (
-                  <Link
-                    to="/"
-                    className="popover-link"
-                    onClick={openLoginOverlay}
-                  >
-                    Sign In
-                  </Link>
+                  <div>
+                    <Link
+                      className="write mobilewrite"
+                      onClick={openLoginOverlay}
+                    >
+                      <FaRegPenToSquare />
+                      <span>Write</span>
+                    </Link>
+                    <Link
+                      to="/"
+                      className="popover-link"
+                      onClick={openLoginOverlay}
+                    >
+                      Sign In
+                    </Link>
+                  </div>
                 )}
               </Popover.Body>
             </Popover>

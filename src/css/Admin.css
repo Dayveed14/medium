@@ -49,7 +49,7 @@
 }
 
 /* Add more styles as needed */
-.sidebar {
+.admin-dashboard .userSidebar {
   background-color: #333;
   color: #fff;
   width: 250px;
@@ -134,4 +134,107 @@
 .edit-button:hover,
 .delete-button:hover {
   background-color: #0056b3; /* Change background color on hover */
+}
+.mobileadmin {
+  display: none;
+}
+@media only screen and (max-width: 1176px) {
+  .admin-dashboard {
+    display: unset;
+  }
+  .admin-dashboard .userSidebar,
+  .admin-dashboard .main-content {
+    display: none;
+  }
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  th {
+    display: none;
+  }
+
+  td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  td:before {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 45%;
+    padding-right: 10px;
+    white-space: nowrap;
+    content: attr(data-label);
+  }
+  .mobileadmin {
+    display: block;
+  }
+  .mobileAdminHeader {
+    display: block;
+    background-color: #333;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    position: fixed;
+    width: 100%;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .adminHeader {
+    display: none;
+  }
+  .dashboard-content h3 {
+    display: none;
+  }
+  .admin-dashboard .mobiledashbooard {
+    display: flex;
+  }
+  .admin-dashboard .mobiledashbooard .sidebar {
+    width: 20%;
+    right: 80%;
+    position: fixed;
+    height: 100%;
+    margin-top: 30px;
+    background-color: #333;
+  }
+  .admin-dashboard .mobiledashbooard .mobile-main-content {
+    margin-left: 20%;
+    width: 80%;
+    margin-top: 5rem;
+  }
+  .adminNav ul li a {
+    font-size: 12px;
+  }
+  .mobile-main-content .add-post-form {
+    max-width: 90%;
+    margin: 30px auto;
+  }
+  .mobile-main-content .add-post-form button,
+  .mobile-main-content .add-post-form input,
+  .mobile-main-content .add-post-form select,
+  .mobile-main-content .add-post-form textarea {
+    font-size: 10px;
+  }
+
+  .title-input,
+  .body-textarea,
+  .category-input {
+    padding: 10px;
+  }
+  .title-input::placeholder,
+  .body-textarea::placeholder,
+  .category-input::placeholder {
+    font-size: 20px;
+  }
+  .add-post-form label {
+    font-size: 20px;
+  }
 }

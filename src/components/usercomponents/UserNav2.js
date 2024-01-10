@@ -6,18 +6,17 @@ import Popover from "react-bootstrap/Popover";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import { BsFillPersonFill } from "react-icons/bs";
 import { useEffect } from "react";
+
 function UserNav2({ handleFormSubmit }) {
   const navigate = useNavigate();
   const user = JSON.parse(sessionStorage.getItem("user"));
-  alert("Logging Out...");
 
   const handleLogout = () => {
     sessionStorage.removeItem("user");
   };
   useEffect(() => {
-    // Check if the user is logged in
     if (!user) {
-      // If not logged in, redirect to the login page or another appropriate page
+      alert("Logging Out...");
       navigate("/");
     }
   }, [user, navigate]);
@@ -40,10 +39,10 @@ function UserNav2({ handleFormSubmit }) {
           <div className="publish">
             <Link onClick={handleFormSubmit}>Publish</Link>
           </div>
-          <Link>
+          <Link className="more">
             <HiDotsHorizontal />
           </Link>
-          <Link>
+          <Link className="more">
             <CiBellOn />
           </Link>
 

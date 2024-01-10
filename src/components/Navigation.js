@@ -26,16 +26,16 @@ function Navigation() {
         </Link>
         <div className="nav-right">
           <ul>
-            <li>
+            <li className="childlink">
               <Link to="/our-story">Our Story</Link>
             </li>
-            <li>
+            <li className="childlink">
               <Link to="/membership">Membership</Link>
             </li>
-            <li>
+            <li className="childlink">
               <Link to="/write">Write</Link>
             </li>
-            <li>
+            <li className="childlink">
               <Link to="" onClick={openLoginOverlay}>
                 Sign in
               </Link>

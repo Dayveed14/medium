@@ -31,7 +31,6 @@ function SinglePost() {
   const [showCommentModal, setShowCommentModal] = useState(false);
   const [commentText, setCommentText] = useState("");
   const [totalComment, setTotalComment] = useState(0);
-  // const [commentId, setCommentId] = useState("");
   const [comments, setComments] = useState([]);
 
   const openLoginOverlay = () => setShowLoginOverlay(true);
@@ -45,19 +44,6 @@ function SinglePost() {
   const openCommentModal = () => setShowCommentModal(true);
   const closeCommentModal = () => setShowCommentModal(false);
 
-  const getComment = async () => {
-    try {
-      const result = await axios.get(
-        `http://localhost:4000/api/comments/?postTitle=${post.title}`
-      );
-      const data = await result.data.data;
-      setComments(data);
-      setTotalComment(data.length);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -66,17 +52,32 @@ function SinglePost() {
         );
         const data = await result.data.data;
         setPost(data);
+        getComment(data.title);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
     };
 
-    getComment();
     fetchData();
-  }, [postId, setPost]);
+  }, [postId]);
+
+  const getComment = async (postTitle) => {
+    try {
+      const result = await axios.get(`http://localhost:4000/api/comments/`);
+
+      const allComments = await result.data.data;
+      const filteredComments = allComments.filter(
+        (comment) => comment.title === postTitle
+      );
+      setComments(filteredComments);
+      setTotalComment(filteredComments.length);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   const formatDate = (createdAt) => {
     try {
-      const options = { day: "numeric", month: "long" };
+      const options = { day: "numeric", month: "short" };
       const formattedDate = new Intl.DateTimeFormat("en-US", options).format(
         new Date(createdAt)
       );
@@ -245,7 +246,7 @@ function SinglePost() {
     }
   };
   return (
-    <div>
+    <div className="post">
       <UserNav />
       <div className="singlePost">
         <div className="postHeader">
@@ -253,7 +254,7 @@ function SinglePost() {
         </div>
         <div className="postAuthor">
           <div className="authorImg">
-            <img src={`http://localhost:4000${post.author_img}`} alt="" />
+            <img src={post.author_img} alt="" />
           </div>
           <div className="author">
             <h5>{`${post.first_name} ${post.last_name}`}</h5>
@@ -500,7 +501,10 @@ function SinglePost() {
                   </div>
                 ))
               ) : (
-                <p>No Comments Found</p>
+                <p>
+                  There are currently no responses for this story. Be the first
+                  to respond.
+                </p>
               )}
             </div>
           </Modal.Body>

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import img2 from "../../images/user.png";
 import { FaMedium } from "react-icons/fa6";
 import { TfiTwitterAlt } from "react-icons/tfi";
+
 function UserBlog() {
   return (
     <div className="blog center-content userBlog">
@@ -12,7 +13,7 @@ function UserBlog() {
         </div>
       </div>
 
-      <div className="fixed">
+      <div className="fixed mobileFixed">
         <div className="BlogContent">
           <div className="blogContent-left">
             <div className="firstRow">

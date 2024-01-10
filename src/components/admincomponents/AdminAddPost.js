@@ -88,7 +88,9 @@ function AdminAddPost() {
 
   return (
     <div className="admin-dashboard">
-      <AdminSidebar />
+      <div className="userSidebar">
+        <AdminSidebar />
+      </div>
       <div className="main-content">
         <header className="adminHeader">
           <h1>Create Posts</h1>
@@ -168,6 +170,94 @@ function AdminAddPost() {
           <label>{message && <p>{message}</p>}</label>
         </form>
         <Footer />
+      </div>
+      <div className="mobileadmin">
+        <header className="mobileAdminHeader">
+          <h1>Admin Dashboard</h1>
+        </header>
+        <div className="mobiledashbooard">
+          <AdminSidebar />
+          <div className="mobile-main-content">
+            <header className="adminHeader">
+              <h1>Create Posts</h1>
+            </header>
+            <form className="add-post-form" onSubmit={handleSubmit}>
+              <h1>Create Posts</h1>
+              <input
+                type="text"
+                name="title"
+                className="title-input"
+                placeholder="Title"
+                onChange={handleInputChange}
+              />{" "}
+              <input
+                type="text"
+                name="first_name"
+                className="title-input"
+                placeholder="Author First Name"
+                onChange={handleInputChange}
+                autoComplete="on"
+              />{" "}
+              <input
+                type="text"
+                name="last_name"
+                className="title-input"
+                placeholder="Author Last Name"
+                onChange={handleInputChange}
+              />{" "}
+              <input
+                type="text"
+                name="body"
+                className="body-textarea"
+                placeholder="Tell your story..."
+                onChange={handleInputChange}
+              />
+              <input
+                type="text"
+                name="category"
+                className="category-input"
+                placeholder="Category"
+                onChange={handleInputChange}
+              />
+              <label htmlFor="author_img">
+                Author Image:
+                <input
+                  type="file"
+                  name="image"
+                  accept="image/*"
+                  multiple
+                  onChange={handleFileChange}
+                />
+              </label>
+              <div className="custom-file-input">
+                <input
+                  id="fileInput"
+                  type="file"
+                  name="image"
+                  accept="image/*"
+                  multiple
+                  onChange={handleFileChange}
+                />
+                <label htmlFor="fileInput">
+                  <span className="plus-icon">Post Image</span>
+                </label>
+              </div>
+              <br />
+              <button type="submit">
+                {loading && (
+                  <ClipLoader
+                    css={override}
+                    size={20}
+                    color={"#ffffff"}
+                    loading={loading}
+                  />
+                )}
+                Submit
+              </button>
+              <label>{message && <p>{message}</p>}</label>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   );

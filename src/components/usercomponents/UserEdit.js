@@ -19,7 +19,6 @@ function UserEdit() {
     category: "",
     image: null,
   });
-  // const user = JSON.parse(sessionStorage.getItem("user"));
 
   useEffect(() => {
     const fetchData = async () => {

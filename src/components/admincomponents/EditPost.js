@@ -19,7 +19,6 @@ function EditPost() {
     category: "",
     image: null,
   });
-  // const user = JSON.parse(sessionStorage.getItem("user"));
 
   useEffect(() => {
     const fetchData = async () => {
@@ -103,7 +102,9 @@ function EditPost() {
 
   return (
     <div className="admin-dashboard">
-      <AdminSidebar />
+      <div className="userSidebar">
+        <AdminSidebar />
+      </div>
       <div className="main-content">
         <header className="adminHeader">
           <h1>Edit Post</h1>
@@ -170,6 +171,80 @@ function EditPost() {
           </form>
         </div>
         <Footer />
+      </div>
+      <div className="mobileadmin">
+        <header className="mobileAdminHeader">
+          <h1>Admin Dashboard</h1>
+        </header>
+        <div className="mobiledashbooard">
+          <AdminSidebar />
+          <div className="mobile-main-content">
+            <header className="adminHeader">
+              <h1>Edit Post</h1>
+            </header>
+            <div className="socialLinksEmail">
+              <form onSubmit={handleFormSubmit}>
+                <div className="form-group">
+                  <label>
+                    Title
+                    <input
+                      type="text"
+                      name="title"
+                      value={formData.title}
+                      onChange={handleInputChange}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label>
+                    Body
+                    <input
+                      type="text"
+                      name="body"
+                      value={formData.body}
+                      onChange={handleInputChange}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label>
+                    Category
+                    <input
+                      type="text"
+                      name="category"
+                      value={formData.category}
+                      onChange={handleInputChange}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label>
+                    Image
+                    <input
+                      type="file"
+                      name="image"
+                      accept="image/*"
+                      id="fileInput"
+                      onChange={handleImageChange}
+                    />
+                  </label>
+                </div>
+                <button type="submit">
+                  {loading && (
+                    <ClipLoader
+                      css={override}
+                      size={20}
+                      color={"#ffffff"}
+                      loading={loading}
+                    />
+                  )}
+                  Submit
+                </button>
+                <label>{message && <p>{message}</p>}</label>
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

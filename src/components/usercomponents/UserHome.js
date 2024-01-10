@@ -3,7 +3,7 @@ import UserBlog from "./UserBlog";
 import UserNav from "./UserNav";
 function UserHome() {
   return (
-    <div className="home-container">
+    <div className="home-container userHome">
       <UserNav />
       <UserBlog />
       <Footer />

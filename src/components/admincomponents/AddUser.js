@@ -79,7 +79,9 @@ function AddUser() {
 
   return (
     <div className="admin-dashboard">
-      <AdminSidebar />
+      <div className="userSidebar">
+        <AdminSidebar />
+      </div>
       <div className="main-content">
         <header className="adminHeader">
           <h1>Create Users</h1>
@@ -151,6 +153,100 @@ function AddUser() {
           </form>
         </div>
         <Footer />
+      </div>
+      <div className="mobileadmin">
+        <header className="mobileAdminHeader">
+          <h1>Admin Dashboard</h1>
+        </header>
+        <div className="mobiledashbooard">
+          <AdminSidebar />
+          <div className="mobile-main-content">
+            <header className="adminHeader">
+              <h1>Create Users</h1>
+            </header>
+            <div className="socialLinksEmail">
+              <form
+                onClick={(e) => e.stopPropagation()}
+                onSubmit={handleSubmit}
+              >
+                <div className="form-group">
+                  <label>
+                    First Name:
+                    <input
+                      type="text"
+                      name="first_name"
+                      onChange={handleInputChange}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label>
+                    Last Name:
+                    <input
+                      type="text"
+                      name="last_name"
+                      onChange={handleInputChange}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label>
+                    Email:
+                    <input
+                      type="email"
+                      name="email"
+                      onChange={handleInputChange}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label>
+                    Role:
+                    <input
+                      type="text"
+                      name="role"
+                      onChange={handleInputChange}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label>
+                    Password:
+                    <input
+                      type="password"
+                      name="password"
+                      onChange={handleInputChange}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label>
+                    Image:
+                    <input
+                      type="file"
+                      name="image"
+                      onChange={handleFileChange}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <button type="submit">
+                    {loading && (
+                      <ClipLoader
+                        css={override}
+                        size={20}
+                        color={"#ffffff"}
+                        loading={loading}
+                      />
+                    )}
+                    Submit
+                  </button>
+                  <label>{message && <p>{message}</p>}</label>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

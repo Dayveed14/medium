@@ -29,11 +29,30 @@ a {
   top: 0;
   overflow: hidden;
 }
+.topNav2 {
+  background-color: white;
+  height: 80px;
+  width: 100%;
+  border: 1px solid black;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  overflow: hidden;
+}
 nav {
   width: 70%;
   margin: 0 auto;
   height: 78px;
   background-color: #ffc017;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+nav.subnav {
+  width: 70%;
+  margin: 0 auto;
+  height: 78px;
+  background-color: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -64,6 +83,12 @@ nav {
   border-radius: 20px;
   color: white;
   background-color: black;
+  padding: 9px 15px;
+}
+.nav-right a.nav_button2 {
+  border-radius: 20px;
+  color: white;
+  background-color: #1a8917;
   padding: 9px 15px;
 }
 /* home component banner */
@@ -124,9 +149,10 @@ nav {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-bottom: 10px;
 }
 .trendContent {
-  padding: 20px;
+  padding: 30px 0;
 }
 .trendContent a {
   line-height: 20px;
@@ -136,7 +162,9 @@ nav {
   font-weight: 700;
   text-decoration: none;
 }
-
+.trendContent a.trendTitle {
+  margin: 10px 0;
+}
 .trendContent a.trends {
   display: flex;
   gap: 20px;
@@ -252,10 +280,6 @@ nav {
 
 .overlay-content h4 {
   margin-top: 2rem;
-}
-
-.overlay-content h4,
-.overlay-content h4 {
   margin-left: 15rem;
   letter-spacing: -0.03em;
   line-height: 32px;
@@ -267,7 +291,7 @@ nav {
   margin-bottom: 60px;
 }
 
-/* overlay logina nd register form content */
+/* overlay login and register form content */
 .emailSign {
   margin: 40px 0 60px 0;
 }
@@ -423,7 +447,7 @@ nav {
 
 .fixed-content h2 {
   letter-spacing: 0;
-  font-weight: 500;
+  font-weight: 700;
   font-size: 16px;
   color: #242424;
   line-height: 20px;
@@ -492,7 +516,7 @@ a.seeMore {
   display: flex;
   height: 100%;
   align-items: center;
-  padding-left: 30px;
+  padding-left: 20px;
 }
 
 .userNavLeft img {
@@ -582,7 +606,7 @@ a.seeMore {
 }
 .firstRow img {
   border-radius: 100%;
-  width: 30px;
+  width: 20px;
 }
 .firstRow p,
 .firstRow span.member {
@@ -1026,4 +1050,221 @@ label {
   font-size: 13px;
   color: #6b6b6b;
   line-height: 20px;
+}
+.mobilefooter {
+  display: none;
+}
+
+.mobilewrite,
+.mobileAdminHeader {
+  display: none;
+}
+@media only screen and (max-width: 1176px) {
+  .center-content {
+    width: 90%;
+    margin: 0 auto;
+  }
+  nav {
+    width: 100%;
+  }
+  nav.subnav {
+    width: 100%;
+  }
+  nav ul li.childlink {
+    display: none;
+  }
+  nav.subnav ul li.childlink {
+    display: none;
+  }
+  nav ul {
+    margin-bottom: unset;
+  }
+  nav.subnav ul {
+    margin-bottom: unset;
+  }
+  .nav-left {
+    width: 50%;
+  }
+  .nav-left img {
+    width: 100%;
+  }
+  .nav-right {
+    width: 40%;
+  }
+  .banner-main {
+    display: unset;
+  }
+  .banner-right {
+    display: none;
+  }
+  .banner-left {
+    width: 100%;
+  }
+  .banner-left h1 {
+    font-size: 80px;
+    padding: 20px;
+  }
+  .banner-left h3 {
+    font-size: 20px;
+    padding: 10px 20px;
+  }
+  .banner-btn {
+    margin-left: 30px;
+  }
+  .banner {
+    padding-bottom: 70px;
+  }
+  .trendContainer {
+    display: block;
+  }
+  .trendContent {
+    margin: 30px 0;
+  }
+  .blog {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .contactUs {
+    display: none;
+  }
+  .mobilefooter {
+    display: block;
+    background-color: #000000;
+  }
+  .mobilefooter .footerimg {
+    width: 50%;
+    padding-top: 30px;
+  }
+  .mobilefooter .footerimg img {
+    width: 100%;
+  }
+  .storeImg {
+    display: flex;
+    padding: 20px 10px;
+    gap: 10px;
+  }
+  .storeImg img {
+    width: 40%;
+  }
+  .mobilefooter p {
+    color: #fff;
+    padding: 10px;
+    margin-bottom: unset;
+  }
+  .mobilefooter hr {
+    color: #fff;
+    margin: 10px;
+  }
+  .mobilefooterLinks a {
+    color: #fff;
+    margin-right: 10px;
+    text-decoration: none;
+  }
+  .mobilefooterLinks {
+    padding: 20px;
+  }
+  .overlay-content .socialLinksRegister a,
+  .overlay-content .socialLinks a {
+    display: unset;
+    padding: 5px 10px;
+    width: unset;
+  }
+  .overlay-content .socialLinksRegister a svg,
+  .overlay-content .socialLinks a svg {
+    margin-right: 10px;
+  }
+
+  .overlay-content h4 {
+    margin-left: 7.5rem;
+    margin-top: 10rem;
+  }
+  .mobileFixed {
+    display: none;
+  }
+  .blog-container {
+    margin-top: 50px;
+  }
+  .search-input,
+  .usernav .userNavRight a.write,
+  .userHome .footerLinks,
+  .limited-lines,
+  .post .footerLinks,
+  .dashboard-content .footerLinks {
+    display: none;
+  }
+  .BlogContent a.singleBlogs {
+    margin: 20px 0;
+  }
+  .blogContent-left .firstRow h5,
+  .blogContent-left .firstRow p,
+  .blogContent-left .firstRow span.member {
+    font-size: 12px;
+  }
+  .blogContent-left .bottomRow {
+    gap: unset;
+  }
+  .usernav .userNavLeft {
+    padding-left: unset;
+  }
+  .usernav2 {
+    width: 95%;
+  }
+  .usernav .userNavRight a.more {
+    display: none;
+  }
+
+  .usernav .userNavRight {
+    width: unset;
+  }
+  .search-container {
+    margin: unset;
+  }
+  .singlePost {
+    width: 90%;
+    margin: 0 auto;
+  }
+  .singlePost .postHeader h1 {
+    line-height: unset;
+    letter-spacing: -0.014em;
+    line-height: 38px;
+    font-size: 32px;
+    font-style: normal;
+    padding: 20px 0;
+  }
+  .singlePost .postHeader {
+    margin-top: 80px;
+  }
+  .modal.fade.modal-right .modal-dialog {
+    transform: translate(0px, 125%);
+    right: 0;
+    margin-right: 0;
+  }
+
+  .modal.show.modal-right .modal-dialog {
+    transform: translate(0px, 0px);
+  }
+  .mobilewrite {
+    display: block;
+  }
+  .add-post-form {
+    max-width: 90%;
+    margin: 80px auto;
+  }
+  .mobile-main-content .add-post-form button,
+  .mobile-main-content .add-post-form input,
+  .mobile-main-content .add-post-form select,
+  .mobile-main-content .add-post-form textarea {
+    font-size: 10px;
+  }
+
+  .title-input,
+  .body-textarea,
+  .category-input {
+    padding: 10px;
+  }
+  .title-input::placeholder,
+  .body-textarea::placeholder,
+  .category-input::placeholder {
+    font-size: 20px;
+  }
 }

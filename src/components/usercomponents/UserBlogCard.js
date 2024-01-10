@@ -9,7 +9,11 @@ import { ClipLoader } from "react-spinners";
 function UserBlogCard() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState(1);
 
+  const handleTabClick = (tabNumber) => {
+    setActiveTab(tabNumber);
+  };
   const override = css`
     display: block;
     margin: 0 auto;
@@ -32,7 +36,7 @@ function UserBlogCard() {
     getPosts();
   }, []);
   const formatDate = (createdAt) => {
-    const options = { day: "numeric", month: "long" };
+    const options = { day: "numeric", month: "short" };
     return new Intl.DateTimeFormat("en-US", options).format(
       new Date(createdAt)
     );
@@ -41,8 +45,8 @@ function UserBlogCard() {
     try {
       const options = {
         hour: "numeric",
-        minute: "numeric",
-        hour12: true,
+        minute: "2-digit",
+        hour12: false,
       };
       const formattedTime = new Intl.DateTimeFormat("en-US", options).format(
         new Date(createdAt)
@@ -54,6 +58,32 @@ function UserBlogCard() {
   };
   return (
     <div className="BlogContent">
+      <div className="tab-buttons">
+        <button
+          className={activeTab === 1 ? "active" : ""}
+          onClick={() => handleTabClick(1)}
+        >
+          Tab 1
+        </button>
+        <button
+          className={activeTab === 2 ? "active" : ""}
+          onClick={() => handleTabClick(2)}
+        >
+          Tab 2
+        </button>
+        <button
+          className={activeTab === 3 ? "active" : ""}
+          onClick={() => handleTabClick(3)}
+        >
+          Tab 3
+        </button>
+      </div>
+
+      <div className="tab-content">
+        {activeTab === 1 && <div>Content for Tab 1</div>}
+        {activeTab === 2 && <div>Content for Tab 2</div>}
+        {activeTab === 3 && <div>Content for Tab 3</div>}
+      </div>
       {loading ? (
         <div className="spinner-container">
           <ClipLoader
@@ -65,11 +95,15 @@ function UserBlogCard() {
         </div>
       ) : posts.length ? (
         posts.map((post) => (
-          <Link to={`/singlepost/${post._id}`} key={post._id}>
+          <Link
+            to={`/singlepost/${post._id}`}
+            key={post._id}
+            className="singleBlogs"
+          >
             <div className="blogContent-left">
               <div className="firstRow">
                 <span>
-                  <img src={`http://localhost:4000${post.author_img}`} alt="" />
+                  <img src={post.author_img} alt="" />
                 </span>
                 <h5>{`${post.first_name} ${post.last_name}`}</h5>
                 <p>{formatDate(post.createdAt)}</p>

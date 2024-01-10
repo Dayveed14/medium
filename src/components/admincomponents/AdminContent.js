@@ -76,7 +76,7 @@ function AdminContent() {
   };
   return (
     <div className="dashboard-content">
-      <h2>Dashboard</h2>
+      <h3>Dashboard</h3>
       <div className="inner-content">
         <div className="card">
           <h2>Total Users</h2>

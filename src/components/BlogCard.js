@@ -30,7 +30,7 @@ function BlogCard() {
     getPosts();
   }, []);
   const formatDate = (createdAt) => {
-    const options = { day: "numeric", month: "long" };
+    const options = { day: "numeric", month: "short" };
     return new Intl.DateTimeFormat("en-US", options).format(
       new Date(createdAt)
     );
@@ -71,7 +71,7 @@ function BlogCard() {
             <div className="blogContent-left">
               <div className="firstRow">
                 <span>
-                  <img src={`http://localhost:4000${post.author_img}`} alt="" />
+                  <img src={post.author_img} alt="" />
                 </span>
                 <h5>{`${post.first_name} ${post.last_name}`}</h5>
               </div>

@@ -18,12 +18,31 @@ function TrendingCard() {
       try {
         const result = await axios.get("http://localhost:4000/api/posts");
         const data = result.data.data;
-        setPosts(data);
+
+        // Shuffle the array of posts
+        const shuffledPosts = shuffleArray(data);
+
+        // Select the first 6 posts
+        const selectedPosts = shuffledPosts.slice(0, 6);
+
+        setPosts(selectedPosts);
         setLoading(false);
       } catch (error) {
         console.error("Error fetching posts:", error);
         setLoading(false);
       }
+    };
+
+    const shuffleArray = (array) => {
+      const shuffledArray = [...array];
+      for (let i = shuffledArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledArray[i], shuffledArray[j]] = [
+          shuffledArray[j],
+          shuffledArray[i],
+        ];
+      }
+      return shuffledArray;
     };
 
     getPosts();
@@ -61,17 +80,20 @@ function TrendingCard() {
           />
         </div>
       ) : posts.length ? (
-        posts.map((post) => (
+        posts.map((post, index) => (
           <div className="trendContent" key={post._id}>
             <Link to={`/singlepost/${post._id}`} className="trends">
               <div className="trendContent-left">
-                <h1>01</h1>
+                <h1>{(index + 1).toString().padStart(2, "0")}</h1>
               </div>
               <div className="trendContent-Right">
                 <div className="firstRow">
+                  <img src={post.author_img} alt="" />
                   <h5>{`${post.first_name} ${post.last_name}`}</h5>
                 </div>
-                <Link to={`/singlepost/${post._id}`}>{post.title}</Link>
+                <Link to={`/singlepost/${post._id}`} className="trendTitle">
+                  {post.title}
+                </Link>
                 <div className="bottomRow">
                   <p>{formatDate(post.createdAt)}</p>
                   <h6>{formatTime(post.createdAt)}</h6>
