@@ -16,6 +16,7 @@ function AddUser() {
     email: "",
     image: null,
     role: "",
+    summary: "",
     password: "",
   });
   const [loading, setLoading] = useState(false);
@@ -53,6 +54,7 @@ function AddUser() {
       !formData.last_name ||
       !formData.email ||
       !formData.role ||
+      !formData.summary ||
       !formData.password
     ) {
       alert("All Fields Required");
@@ -116,6 +118,16 @@ function AddUser() {
             </div>
             <div className="form-group">
               <label>
+                Summary:
+                <input
+                  type="text"
+                  name="summary"
+                  onChange={handleInputChange}
+                />
+              </label>
+            </div>
+            <div className="form-group">
+              <label>
                 Role:
                 <input type="text" name="role" onChange={handleInputChange} />
               </label>
@@ -169,6 +181,7 @@ function AddUser() {
                 onClick={(e) => e.stopPropagation()}
                 onSubmit={handleSubmit}
               >
+                <h3>Create User</h3>
                 <div className="form-group">
                   <label>
                     First Name:
@@ -195,6 +208,16 @@ function AddUser() {
                     <input
                       type="email"
                       name="email"
+                      onChange={handleInputChange}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label>
+                    Summary:
+                    <input
+                      type="text"
+                      name="summary"
                       onChange={handleInputChange}
                     />
                   </label>

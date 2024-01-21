@@ -8,6 +8,7 @@ const SignUpForm = () => {
     last_name: "",
     email: "",
     password: "",
+    summary: "",
     image: null,
   });
   const navigate = useNavigate();
@@ -35,6 +36,7 @@ const SignUpForm = () => {
       !formData.first_name ||
       !formData.last_name ||
       !formData.email ||
+      !formData.summary ||
       !formData.password
     ) {
       alert("All Fields Required");
@@ -78,6 +80,12 @@ const SignUpForm = () => {
           <label>
             Email:
             <input type="email" name="email" onChange={handleInputChange} />
+          </label>
+        </div>
+        <div className="form-group">
+          <label>
+            Summary:
+            <input type="text" name="summary" onChange={handleInputChange} />
           </label>
         </div>
         <div className="form-group">

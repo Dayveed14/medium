@@ -1,6 +1,7 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./components/Home";
+import Profile from "./components/Profile";
 import UserHome from "./components/usercomponents/UserHome";
 import Addpost from "./components/usercomponents/Addpost";
 import SinglePost from "./components/usercomponents/SinglePost";
@@ -13,6 +14,7 @@ import EditUsers from "./components/admincomponents/EditUsers";
 import EditPost from "./components/admincomponents/EditPost";
 import PrivateRoutes from "./components/PrivateRoutes";
 import UserPrivateRoutes from "./components/usercomponents/UserPrivateRoutes";
+import EditProfile from "./components/EditProfile";
 // import Wrapper from "./components/Wrapper";
 
 function App() {
@@ -37,6 +39,8 @@ function App() {
           <Route path="/userhome" element={<UserHome />} />
           <Route path="/addpost" element={<Addpost />} />
           <Route path="/useredit/:postId" element={<UserEdit />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/editprofile/:userId" element={<EditProfile />} />
         </Route>
 
         {/* Admin Login Route */}

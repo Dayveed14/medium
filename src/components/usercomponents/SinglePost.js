@@ -17,6 +17,8 @@ import Modal from "react-bootstrap/Modal";
 import Form from "react-bootstrap/Form";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Footer from "../Footer";
+import { LuMailPlus } from "react-icons/lu";
+import { PiHandHeartLight } from "react-icons/pi";
 
 function SinglePost() {
   const user = JSON.parse(sessionStorage.getItem("user"));
@@ -32,6 +34,7 @@ function SinglePost() {
   const [commentText, setCommentText] = useState("");
   const [totalComment, setTotalComment] = useState(0);
   const [comments, setComments] = useState([]);
+  const [authorPosts, setAuthorPosts] = useState([]);
 
   const openLoginOverlay = () => setShowLoginOverlay(true);
   const closeLoginOverlay = () => setShowLoginOverlay(false);
@@ -53,6 +56,7 @@ function SinglePost() {
         const data = await result.data.data;
         setPost(data);
         getComment(data.title);
+        getAuthorPost(data.first_name);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -71,6 +75,20 @@ function SinglePost() {
       );
       setComments(filteredComments);
       setTotalComment(filteredComments.length);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const getAuthorPost = async (authorName) => {
+    try {
+      const result = await axios.get(`http://localhost:4000/api/posts/`);
+
+      const allPosts = await result.data.data;
+      const filteredPosts = allPosts.filter(
+        (post) => post.first_name === authorName
+      );
+      setAuthorPosts(filteredPosts);
+      console.log(filteredPosts);
     } catch (error) {
       console.log(error);
     }
@@ -254,7 +272,8 @@ function SinglePost() {
         </div>
         <div className="postAuthor">
           <div className="authorImg">
-            <img src={post.author_img} alt="" />
+            {/* <img src={post.author_img} alt="" /> */}
+            <img src={`http://localhost:4000${post.author_img}`} alt="" />
           </div>
           <div className="author">
             <h5>{`${post.first_name} ${post.last_name}`}</h5>
@@ -515,8 +534,210 @@ function SinglePost() {
         <div className="blogBody">
           <p>{post.body}</p>
         </div>
+        <div className="interactions">
+          {user ? (
+            <div className="leftactions">
+              <Link onClick={updateClap}>
+                <PiHandsClappingThin />
+                <span>{post.clap}</span>
+              </Link>
+              <Link onClick={openCommentModal}>
+                <FaRegComment />
+                <span>{totalComment}</span>
+              </Link>
+            </div>
+          ) : (
+            <div className="leftactions">
+              <Link onClick={openLoginOverlay}>
+                <PiHandsClappingThin />
+                <span>{post.clap}</span>
+              </Link>
+              <Link onClick={openLoginOverlay}>
+                <FaRegComment />
+                <span>{totalComment}</span>
+              </Link>
+            </div>
+          )}
+          {user ? (
+            <div className="rightactions">
+              <Link>
+                <MdOutlineBookmarkAdd />
+              </Link>
+              <Link>
+                <GoPlay />
+              </Link>
+              <Link>
+                <CiSaveUp2 />
+              </Link>
+              {user.first_name === post.first_name &&
+              user.last_name === post.last_name ? (
+                <OverlayTrigger
+                  trigger="click"
+                  placement="bottom"
+                  overlay={
+                    <Popover id={`popover-${post._id}`}>
+                      <Popover.Body>
+                        <Link
+                          to={`/useredit/${post._id}`}
+                          className="popover-link"
+                        >
+                          <BsPencilSquare /> Edit Story
+                        </Link>
+                        <button onClick={deletePost} className="popover-btn">
+                          <BsTrash /> Delete Story
+                        </button>
+                        <Link onClick={updateUnClap} className="popover-link">
+                          Undo Applause
+                        </Link>
+                      </Popover.Body>
+                    </Popover>
+                  }
+                >
+                  <Link>
+                    <HiDotsHorizontal />
+                  </Link>
+                </OverlayTrigger>
+              ) : (
+                <OverlayTrigger
+                  trigger="click"
+                  placement="bottom"
+                  overlay={
+                    <Popover>
+                      <Popover.Body>
+                        <Link onClick={updateUnClap} className="popover-link">
+                          Undo Applause
+                        </Link>
+                      </Popover.Body>
+                    </Popover>
+                  }
+                >
+                  <Link>
+                    <HiDotsHorizontal />
+                  </Link>
+                </OverlayTrigger>
+              )}
+            </div>
+          ) : (
+            <div className="rightactions">
+              <Link to="/">
+                <MdOutlineBookmarkAdd />
+              </Link>
+              <Link to="/">
+                <GoPlay />
+              </Link>
+              <Link to="/">
+                <CiSaveUp2 />
+              </Link>
+              <OverlayTrigger
+                trigger="click"
+                placement="bottom"
+                overlay={
+                  <Popover>
+                    <Popover.Body>
+                      <Link onClick={openLoginOverlay} className="popover-link">
+                        Undo Applause
+                      </Link>
+                    </Popover.Body>
+                  </Popover>
+                }
+              >
+                <Link>
+                  <HiDotsHorizontal />
+                </Link>
+              </OverlayTrigger>
+            </div>
+          )}
+        </div>
       </div>
-      <Footer />
+      <div className="footColour">
+        <div className="singlePost">
+          <div className="aboutAuthor">
+            <img src={`http://localhost:4000${post.author_img}`} alt="" />
+            <div className="aboutAuthorFirst">
+              <div className="left">
+                <h1>Written by {`${post.first_name} ${post.last_name}`}</h1>
+              </div>
+              <div className="right">
+                <Link>Follow</Link>
+                <Link className="authorIcons">
+                  <LuMailPlus />
+                </Link>
+                <Link className="authorIcons">
+                  <PiHandHeartLight />
+                </Link>
+              </div>
+            </div>
+            <p>xxx Followers</p>
+            <h6>
+              Commentary on Games, Music, Tech, Movies | Support Me: <br />
+              https://ko-fi.com/xxx | <br /> Threads:
+              https://www.threads.net/@xxx
+            </h6>
+          </div>
+          <hr />
+          <div className="moreFrom">
+            <h3>More from {`${post.first_name} ${post.last_name}`}</h3>
+            <div className="moreFromPosts">
+              {authorPosts.length ? (
+                authorPosts.map((authorPosts, index) => (
+                  <Link
+                    to={`/singlepost/${authorPosts._id}`}
+                    key={index}
+                    className="moreFromPost"
+                  >
+                    <img
+                      src={`http://localhost:4000${authorPosts.image}`}
+                      alt=""
+                      className="postImg"
+                    />
+                    <div className="postAuthor">
+                      <div className="authorImg">
+                        <img
+                          src={`http://localhost:4000${authorPosts.author_img}`}
+                          alt=""
+                        />
+                      </div>
+                      <div className="author">
+                        <h5>{`${authorPosts.first_name} ${authorPosts.last_name}`}</h5>
+                      </div>
+                    </div>
+                    <p>{authorPosts.title}</p>
+                    {user ? (
+                      <div>
+                        <Link onClick={updateClap}>
+                          <PiHandsClappingThin />
+                          <span>{authorPosts.clap}</span>
+                        </Link>
+                        <Link>
+                          <FaRegComment />
+                          <span>{authorPosts.comment}</span>
+                        </Link>
+                      </div>
+                    ) : (
+                      <div>
+                        <Link onClick={openLoginOverlay}>
+                          <PiHandsClappingThin />
+                          <span>{authorPosts.clap}</span>
+                        </Link>
+                        <Link onClick={openLoginOverlay}>
+                          <FaRegComment />
+                          <span>{authorPosts.comment}</span>
+                        </Link>
+                      </div>
+                    )}
+                  </Link>
+                ))
+              ) : (
+                <p>No Other Posts for Author</p>
+              )}
+            </div>
+          </div>
+          <div className="recommended">
+            <h1>Recommended</h1>
+          </div>
+        </div>
+        <Footer />
+      </div>
       {showLoginOverlay && (
         <Overlay
           handleClose={closeLoginOverlay}

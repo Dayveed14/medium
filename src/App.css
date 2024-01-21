@@ -219,7 +219,7 @@ nav.subnav {
   width: 678px;
   box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 10px;
   border-radius: 4px;
-  min-height: 695px;
+  min-height: 395px;
 }
 .overlay-content .socialLinks,
 .overlay-content .socialLinksRegister,
@@ -331,7 +331,15 @@ nav.subnav {
   position: sticky;
   display: block;
 }
-
+.fixed-content h5,
+h5.staffPick {
+  letter-spacing: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #242424;
+  line-height: 20px;
+  font-weight: 600;
+}
 .BlogContent {
   margin-top: 30px;
 }
@@ -718,7 +726,7 @@ a.seeMore {
 /* login form  */
 .socialLinksEmail form {
   width: 50%;
-  margin: 20px auto;
+  margin: 5px auto;
 }
 .socialLinksEmail .form-group {
   margin-bottom: 10px;
@@ -759,6 +767,11 @@ a.seeMore {
   width: 60%;
   margin: 0 auto;
 }
+
+.footColour {
+  width: 100%;
+  background-color: #f9f9f9;
+}
 .singlePost .postHeader {
   margin-top: 120px;
 }
@@ -775,7 +788,7 @@ a.seeMore {
   line-height: 32px;
   margin-top: 2.14em;
   font-size: 20px;
-  margin-bottom: -0.46em;
+  margin-bottom: 5.46em;
   font-family: source-serif-pro, Georgia, Cambria, "Times New Roman", Times,
     serif;
 }
@@ -1017,6 +1030,8 @@ a.seeMore {
 
 .modal-body .comments .commentBottomRow a {
   text-decoration: none;
+  color: #242424;
+  font-size: 14px;
 }
 .modal-body .comments .commentBottomRow a.commentClap span {
   margin-left: 10px;
@@ -1051,6 +1066,125 @@ label {
   color: #6b6b6b;
   line-height: 20px;
 }
+.aboutAuthor img {
+  width: 10%;
+  border-radius: 100%;
+}
+.aboutAuthor {
+  padding: 50px 0;
+  margin: 20px 0;
+}
+
+.aboutAuthorFirst {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.aboutAuthorFirst .left h1 {
+  letter-spacing: -0.016em;
+  line-height: 30px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #242424;
+  cursor: pointer;
+  margin-top: 20px;
+}
+.aboutAuthorFirst .right a:hover {
+  cursor: pointer;
+  border-color: rgb(21, 109, 18);
+  background: rgb(21, 109, 18);
+}
+
+.aboutAuthorFirst .right a {
+  border-color: rgb(26, 137, 23);
+  fill: rgb(255, 255, 255);
+  background: rgb(26, 137, 23);
+  color: rgb(255, 255, 255);
+  text-decoration: none;
+  border-style: solid;
+  border-width: 1px;
+  width: auto;
+  border-radius: 99em;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  margin-right: 10px;
+}
+
+.aboutAuthorFirst .right a.authorIcons {
+  padding: 10px;
+  border-radius: 100%;
+}
+.aboutAuthorFirst .right a svg {
+  color: rgb(255, 255, 255);
+  fill: rgb(255, 255, 255);
+  font-size: 20px;
+}
+
+.aboutAuthor p,
+.aboutAuthor h6 {
+  color: #242424;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.moreFrom h3 {
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: #242424;
+  line-height: 20px;
+  margin: 40px 0;
+}
+
+.moreFromPosts {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.moreFromPost {
+  width: 50%;
+  text-decoration: none;
+}
+.moreFromPost a {
+  text-decoration: none;
+  margin-right: 20px;
+}
+.moreFromPost a svg {
+  margin-right: 5px;
+  font-size: 20px;
+}
+.moreFromPost img.postImg {
+  width: 90%;
+  height: 50%;
+}
+
+.moreFromPost p {
+  letter-spacing: -0.016em;
+  line-height: 30px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.moreFromPost .postAuthor .author h5 {
+  color: #242424;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  padding-top: 3px;
+}
+
+.moreFromPost .postAuthor {
+  gap: 10px;
+  margin: 20px 0;
+}
+.moreFromPost .postAuthor .authorImg img {
+  width: 100%;
+}
 .mobilefooter {
   display: none;
 }
@@ -1058,6 +1192,119 @@ label {
 .mobilewrite,
 .mobileAdminHeader {
   display: none;
+}
+
+.follow {
+  margin-top: 30px;
+}
+.followers {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.follow h5 {
+  margin-bottom: 20px;
+}
+.followersLeft {
+  width: 10%;
+}
+.followersLeft img {
+  width: 100%;
+  border-radius: 100%;
+}
+.followersRight {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.follower h1 {
+  max-height: 40px;
+  font-weight: 700;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  letter-spacing: 0;
+  font-size: 16px;
+  color: #242424;
+  line-height: 20px;
+}
+
+.follower p {
+  max-height: 40px;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 13px;
+  color: #6b6b6b;
+  line-height: 20px;
+  font-weight: 400;
+}
+.followBtn button {
+  background: 0px center;
+  fill: rgb(36, 36, 36);
+  border-color: rgb(36, 36, 36);
+  text-decoration: none;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 99em;
+  padding: 5px 12px;
+  text-align: center;
+  color: #242424;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.profileBody-right img {
+  width: 30%;
+  border-radius: 100%;
+  margin-bottom: 20px;
+}
+.profileBody-right {
+  border-left: 1px solid #f2f2f2;
+  padding: 50px 0px 0px 50px;
+}
+.profileBody-right p {
+  max-height: 40px;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 13px;
+  color: #6b6b6b;
+  line-height: 20px;
+  font-weight: 400;
+}
+.profileBody-left a {
+  width: 100%;
+  text-decoration: none;
+  display: flex;
+  gap: 10px;
+}
+.profileBody-left h1 {
+  letter-spacing: -0.011em;
+  max-height: 52px;
+  line-height: 52px;
+  font-size: 42px;
+  color: rgb(25, 25, 25);
+  word-break: break-all;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  display: -webkit-box;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+.profileBody-left a.singleBlogs {
+  margin-top: 20px;
+}
+
+.editProfileBody {
+  margin-top: 80px;
 }
 @media only screen and (max-width: 1176px) {
   .center-content {
@@ -1266,5 +1513,43 @@ label {
   .body-textarea::placeholder,
   .category-input::placeholder {
     font-size: 20px;
+  }
+  .aboutAuthorFirst .left h1 {
+    font-size: 16px;
+  }
+  .aboutAuthorFirst .right a {
+    padding: 5px 12px;
+    font-size: 10px;
+    margin-right: 7px;
+  }
+  .moreFromPosts {
+    display: unset;
+  }
+  .moreFromPosts a.moreFromPost {
+    margin-top: 10px;
+  }
+  .profileBody-right {
+    padding: 50px 0px 0px 0px;
+  }
+  .profileBody-right img {
+    width: 20%;
+  }
+  .profileBody-right .fixed-content {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .profileBody-left h1 {
+    display: none;
+  }
+  .profileBody-right .fixed-content h5 {
+    padding-top: 20px;
+    padding-left: 20px;
+  }
+  .editProfileBody.center-content {
+    margin: 70px auto;
+    width: 100%;
+  }
+  .socialLinksEmail form {
+    width: 80%;
   }
 }

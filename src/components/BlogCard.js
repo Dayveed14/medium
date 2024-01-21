@@ -71,7 +71,8 @@ function BlogCard() {
             <div className="blogContent-left">
               <div className="firstRow">
                 <span>
-                  <img src={post.author_img} alt="" />
+                  {/* <img src={post.author_img} alt="" /> */}
+                  <img src={`http://localhost:4000${post.author_img}`} alt="" />
                 </span>
                 <h5>{`${post.first_name} ${post.last_name}`}</h5>
               </div>

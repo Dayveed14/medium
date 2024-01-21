@@ -21,6 +21,7 @@ function EditUsers() {
     email: "",
     image: null,
     role: "",
+    summary: "",
     password: "",
   });
 
@@ -40,6 +41,7 @@ function EditUsers() {
           email: data.email,
           image: null,
           role: data.role,
+          summary: data.summary,
           password: data.password,
         });
 
@@ -83,6 +85,7 @@ function EditUsers() {
       !formData.last_name ||
       !formData.email ||
       !formData.password ||
+      !formData.summary ||
       !formData.role
     ) {
       setMessage("All Fields Required");
@@ -159,6 +162,17 @@ function EditUsers() {
             </div>
             <div className="form-group">
               <label>
+                Summary:
+                <input
+                  type="text"
+                  name="summary"
+                  onChange={handleInputChange}
+                  value={formData.summary}
+                />
+              </label>
+            </div>
+            <div className="form-group">
+              <label>
                 Role:
                 <input
                   type="text"
@@ -218,6 +232,8 @@ function EditUsers() {
                 onClick={(e) => e.stopPropagation()}
                 onSubmit={handleSubmit}
               >
+                <h3>Edit Users</h3>
+
                 <div className="form-group">
                   <label>
                     First Name:
@@ -248,6 +264,17 @@ function EditUsers() {
                       name="email"
                       onChange={handleInputChange}
                       value={formData.email}
+                    />
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label>
+                    Summary:
+                    <input
+                      type="text"
+                      name="summary"
+                      onChange={handleInputChange}
+                      value={formData.summary}
                     />
                   </label>
                 </div>

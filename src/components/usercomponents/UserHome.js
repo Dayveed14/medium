@@ -1,4 +1,3 @@
-import Footer from "../Footer";
 import UserBlog from "./UserBlog";
 import UserNav from "./UserNav";
 function UserHome() {
@@ -6,7 +5,6 @@ function UserHome() {
     <div className="home-container userHome">
       <UserNav />
       <UserBlog />
-      <Footer />
     </div>
   );
 }

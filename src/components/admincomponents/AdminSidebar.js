@@ -29,6 +29,9 @@ function AdminSidebar() {
             <Link to="/adminaddpost">Create Posts</Link>
           </li>
           <li>
+            <Link to={`/editprofile/${user._id}`}>Edit Profile</Link>
+          </li>
+          <li>
             <Link onClick={handleLogout}>Logout</Link>
           </li>
         </ul>

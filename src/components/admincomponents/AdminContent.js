@@ -129,6 +129,7 @@ function AdminContent() {
             <th>Last Name</th>
             <th>Email</th>
             <th>Role</th>
+            <th>Summary</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -140,7 +141,7 @@ function AdminContent() {
                 <td>{user.last_name}</td>
                 <td>{user.email}</td>
                 <td>{user.role}</td>
-
+                <td>{user.summary}</td>
                 <td>
                   <Link to={`/editusers/${user._id}`}>Edit User</Link>
                   <button onClick={() => deleteUser(user._id)}>Delete</button>

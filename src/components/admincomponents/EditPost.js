@@ -180,10 +180,11 @@ function EditPost() {
           <AdminSidebar />
           <div className="mobile-main-content">
             <header className="adminHeader">
-              <h1>Edit Post</h1>
+              <h3>Edit Post</h3>
             </header>
             <div className="socialLinksEmail">
               <form onSubmit={handleFormSubmit}>
+                <h3>Edit Post</h3>
                 <div className="form-group">
                   <label>
                     Title

@@ -16,7 +16,7 @@ function Addpost() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const user = JSON.parse(sessionStorage.getItem("user"));
-  let author_img = user ? `http://localhost:4000${user.image}` : null;
+  let author_img = user ? user.image : null;
   console.log(user.image);
 
   const override = css`

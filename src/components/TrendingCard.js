@@ -88,7 +88,8 @@ function TrendingCard() {
               </div>
               <div className="trendContent-Right">
                 <div className="firstRow">
-                  <img src={post.author_img} alt="" />
+                  {/* <img src={post.author_img} alt="" /> */}
+                  <img src={`http://localhost:4000${post.author_img}`} alt="" />
                   <h5>{`${post.first_name} ${post.last_name}`}</h5>
                 </div>
                 <Link to={`/singlepost/${post._id}`} className="trendTitle">
