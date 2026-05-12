@@ -56,13 +56,13 @@ function Addpost() {
 
       try {
         const response = await axios.post(
-          "http://localhost:4000/api/posts/",
+          "https://mediunbackend-1.onrender.com/api/posts/",
           postData,
           {
             headers: {
               "Content-Type": "multipart/form-data",
             },
-          }
+          },
         );
         if (response.data.status === 200) {
           const data = await response.data.data;

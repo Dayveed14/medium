@@ -16,7 +16,9 @@ function TrendingCard() {
   useEffect(() => {
     const getPosts = async () => {
       try {
-        const result = await axios.get("http://localhost:4000/api/posts");
+        const result = await axios.get(
+          "https://mediunbackend-1.onrender.com/api/posts",
+        );
         const data = result.data.data;
 
         // Shuffle the array of posts
@@ -50,7 +52,7 @@ function TrendingCard() {
   const formatDate = (createdAt) => {
     const options = { day: "numeric", month: "long" };
     return new Intl.DateTimeFormat("en-US", options).format(
-      new Date(createdAt)
+      new Date(createdAt),
     );
   };
   const formatTime = (createdAt) => {
@@ -61,7 +63,7 @@ function TrendingCard() {
         hour12: true,
       };
       const formattedTime = new Intl.DateTimeFormat("en-US", options).format(
-        new Date(createdAt)
+        new Date(createdAt),
       );
       return formattedTime.toLowerCase();
     } catch (error) {
@@ -89,7 +91,10 @@ function TrendingCard() {
               <div className="trendContent-Right">
                 <div className="firstRow">
                   {/* <img src={post.author_img} alt="" /> */}
-                  <img src={`http://localhost:4000${post.author_img}`} alt="" />
+                  <img
+                    src={`https://mediunbackend-1.onrender.com${post.author_img}`}
+                    alt=""
+                  />
                   <h5>{`${post.first_name} ${post.last_name}`}</h5>
                 </div>
                 <Link to={`/singlepost/${post._id}`} className="trendTitle">

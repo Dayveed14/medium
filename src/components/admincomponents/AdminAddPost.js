@@ -61,13 +61,13 @@ function AdminAddPost() {
 
       try {
         const resp = await axios.post(
-          "http://localhost:4000/api/posts/add/",
+          "https://mediunbackend-1.onrender.com/api/posts/add/",
           formData,
           {
             headers: {
               "Content-Type": "multipart/form-data",
             },
-          }
+          },
         );
         if (resp.data.status === 200) {
           setMessage("Post Created Successfully");

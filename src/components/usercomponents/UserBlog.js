@@ -21,7 +21,9 @@ function UserBlog() {
   useEffect(() => {
     const getFollowers = async () => {
       try {
-        const result = await axios.get("http://localhost:4000/api/users");
+        const result = await axios.get(
+          "https://mediunbackend-1.onrender.com/api/users",
+        );
         const data = result.data.data;
         // Shuffle the array of posts
         const shuffledFollowers = shuffleArray(data);
@@ -158,7 +160,7 @@ function UserBlog() {
                 <div className="followers">
                   <div className="followersLeft">
                     <img
-                      src={`http://localhost:4000${follower.image}`}
+                      src={`https://mediunbackend-1.onrender.com${follower.image}`}
                       alt=""
                     />
                   </div>

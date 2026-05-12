@@ -8,7 +8,7 @@ import { ClipLoader } from "react-spinners";
 import Footer from "../Footer";
 function EditPost() {
   const { postId } = useParams();
-  const [post, setPost] = useState({});
+  // const [post, setPost] = useState({});
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -24,20 +24,16 @@ function EditPost() {
     const fetchData = async () => {
       try {
         const result = await axios.get(
-          `http://localhost:4000/api/posts/${postId}`
+          `https://mediunbackend-1.onrender.com/api/posts/${postId}`,
         );
-        const data = await result.data.data;
-        setPost(data);
+        const data = result.data.data; // also removed the redundant await here
 
-        // Update formData based on fetched data
         setFormData({
           title: data.title,
           body: data.body,
           category: data.category,
           image: null,
         });
-
-        console.log(result);
       } catch (error) {
         console.error("Error fetching data:", error.message);
       }
@@ -78,7 +74,7 @@ function EditPost() {
       try {
         const response = await axios.put(
           `http://localhost:4000/api/posts/${postId}`,
-          postData
+          postData,
         );
         if (response.data.status === 200) {
           const data = await response.data;

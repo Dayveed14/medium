@@ -60,12 +60,15 @@ function UserNav2({ handleFormSubmit }) {
                   </Link>
                 </Popover.Body>
               </Popover>
-            }
-          >
+            }>
             <div className="dropdown">
               <Link className="user-dropdown">
                 <img
-                  src={user ? `http://localhost:4000${user.image}` : null}
+                  src={
+                    user
+                      ? `https://mediunbackend-1.onrender.com${user.image}`
+                      : null
+                  }
                   alt=""
                 />
               </Link>

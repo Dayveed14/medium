@@ -8,7 +8,7 @@ import Footer from "../Footer";
 
 function UserEdit() {
   const { postId } = useParams();
-  const [post, setPost] = useState({});
+  // const [post, setPost] = useState({});
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -24,10 +24,10 @@ function UserEdit() {
     const fetchData = async () => {
       try {
         const result = await axios.get(
-          `http://localhost:4000/api/posts/${postId}`
+          `https://mediunbackend-1.onrender.com/api/posts/${postId}`,
         );
         const data = await result.data.data;
-        setPost(data);
+        // setPost(data);
 
         // Update formData based on fetched data
         setFormData({
@@ -77,8 +77,8 @@ function UserEdit() {
       postData.append("image", formData.image);
       try {
         const response = await axios.put(
-          `http://localhost:4000/api/posts/${postId}`,
-          postData
+          `https://mediunbackend-1.onrender.com/api/posts/${postId}`,
+          postData,
         );
         if (response.data.status === 200) {
           const data = await response.data;

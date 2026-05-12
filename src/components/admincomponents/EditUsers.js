@@ -9,7 +9,7 @@ import Footer from "../Footer";
 
 function EditUsers() {
   const { userId } = useParams();
-  const [user, setUser] = useState({});
+  // const [user, setUser] = useState({});
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -29,10 +29,9 @@ function EditUsers() {
     const fetchData = async () => {
       try {
         const result = await axios.get(
-          `http://localhost:4000/api/users/${userId}`
+          `https://mediunbackend-1.onrender.com/api/users/${userId}`,
         );
         const data = await result.data.data;
-        setUser(data);
 
         // Update formData based on fetched data
         setFormData({
@@ -93,8 +92,8 @@ function EditUsers() {
     } else {
       try {
         const response = await axios.put(
-          `http://localhost:4000/api/users/${userId}`,
-          formDataWithFile
+          `https://mediunbackend-1.onrender.com/api/users/${userId}`,
+          formDataWithFile,
         );
         if (response.data.status === 200) {
           const data = await response.data;
@@ -230,8 +229,7 @@ function EditUsers() {
             <div className="socialLinksEmail">
               <form
                 onClick={(e) => e.stopPropagation()}
-                onSubmit={handleSubmit}
-              >
+                onSubmit={handleSubmit}>
                 <h3>Edit Users</h3>
 
                 <div className="form-group">

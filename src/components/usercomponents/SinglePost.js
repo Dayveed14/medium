@@ -22,7 +22,7 @@ import { PiHandHeartLight } from "react-icons/pi";
 
 function SinglePost() {
   const user = JSON.parse(sessionStorage.getItem("user"));
-  const [clap, setClap] = useState(null);
+  // const [clap, setClap] = useState(null);
   const { postId } = useParams();
   const [post, setPost] = useState({});
   const navigate = useNavigate();
@@ -51,7 +51,7 @@ function SinglePost() {
     const fetchData = async () => {
       try {
         const result = await axios.get(
-          `http://localhost:4000/api/posts/${postId}`
+          `https://mediunbackend-1.onrender.com/api/posts/${postId}`,
         );
         const data = await result.data.data;
         setPost(data);
@@ -67,11 +67,13 @@ function SinglePost() {
 
   const getComment = async (postTitle) => {
     try {
-      const result = await axios.get(`http://localhost:4000/api/comments/`);
+      const result = await axios.get(
+        `https://mediunbackend-1.onrender.com/api/comments/`,
+      );
 
       const allComments = await result.data.data;
       const filteredComments = allComments.filter(
-        (comment) => comment.title === postTitle
+        (comment) => comment.title === postTitle,
       );
       setComments(filteredComments);
       setTotalComment(filteredComments.length);
@@ -81,11 +83,13 @@ function SinglePost() {
   };
   const getAuthorPost = async (authorName) => {
     try {
-      const result = await axios.get(`http://localhost:4000/api/posts/`);
+      const result = await axios.get(
+        `https://mediunbackend-1.onrender.com/api/posts/`,
+      );
 
       const allPosts = await result.data.data;
       const filteredPosts = allPosts.filter(
-        (post) => post.first_name === authorName
+        (post) => post.first_name === authorName,
       );
       setAuthorPosts(filteredPosts);
       console.log(filteredPosts);
@@ -97,7 +101,7 @@ function SinglePost() {
     try {
       const options = { day: "numeric", month: "short" };
       const formattedDate = new Intl.DateTimeFormat("en-US", options).format(
-        new Date(createdAt)
+        new Date(createdAt),
       );
       return formattedDate;
     } catch (error) {
@@ -113,7 +117,7 @@ function SinglePost() {
         hour12: true,
       };
       const formattedTime = new Intl.DateTimeFormat("en-US", options).format(
-        new Date(createdAt)
+        new Date(createdAt),
       );
       return formattedTime.toLowerCase();
     } catch (error) {
@@ -136,8 +140,8 @@ function SinglePost() {
     console.log(commentData);
     try {
       const response = await axios.post(
-        "http://localhost:4000/api/comments/",
-        commentData
+        "https://mediunbackend-1.onrender.com/api/comments/",
+        commentData,
       );
       alert("comment successful");
       console.log(response.data);
@@ -150,7 +154,7 @@ function SinglePost() {
   const deletePost = async () => {
     try {
       const response = await axios.delete(
-        `http://localhost:4000/api/posts/${postId}`
+        `https://mediunbackend-1.onrender.com/api/posts/${postId}`,
       );
       const data = response.data;
       console.log(data);
@@ -163,18 +167,17 @@ function SinglePost() {
   const updateClap = async () => {
     if (user) {
       try {
-        let num = (post.clap += 1);
-        setClap(num);
-        let updatedPost = { ...post, clap: num };
+        const num = post.clap + 1;
+        setPost({ ...post, clap: num }); // replaces setClap(num)
         const response = await axios.put(
-          `http://localhost:4000/api/posts/${postId}`,
-          updatedPost
+          `https://mediunbackend-1.onrender.com/api/posts/${postId}`,
+          { ...post, clap: num },
         );
         console.log(response.data);
       } catch (error) {
         console.error(
           "Error updating claps count:",
-          error.response.data.message
+          error.response.data.message,
         );
       }
     } else {
@@ -185,18 +188,17 @@ function SinglePost() {
   const updateUnClap = async () => {
     if (user) {
       try {
-        let num = (post.clap -= 1);
-        setClap(num);
-        let updatedPost = { ...post, clap: num };
+        const num = post.clap - 1;
+        setPost({ ...post, clap: num }); // replaces setClap(num)
         const response = await axios.put(
-          `http://localhost:4000/api/posts/${postId}`,
-          updatedPost
+          `https://mediunbackend-1.onrender.com/api/posts/${postId}`,
+          { ...post, clap: num },
         );
         console.log(response.data);
       } catch (error) {
         console.error(
           "Error updating claps count:",
-          error.response.data.message
+          error.response.data.message,
         );
       }
     } else {
@@ -206,7 +208,7 @@ function SinglePost() {
   const updateCommentClap = async (commentId) => {
     try {
       const result = await axios.get(
-        `http://localhost:4000/api/comments/${commentId}`
+        `https://mediunbackend-1.onrender.com/api/comments/${commentId}`,
       );
       const updatedComment = result.data.data;
       let num = (updatedComment.clap += 1);
@@ -214,13 +216,13 @@ function SinglePost() {
       // Update the comment clap count in the local state
       setComments((prevComments) =>
         prevComments.map((c) =>
-          c._id === updatedComment._id ? { ...c, clap: num } : c
-        )
+          c._id === updatedComment._id ? { ...c, clap: num } : c,
+        ),
       );
 
       const response = await axios.put(
-        `http://localhost:4000/api/comments/${updatedComment._id}`,
-        { clap: num }
+        `https://mediunbackend-1.onrender.com/api/comments/${updatedComment._id}`,
+        { clap: num },
       );
       console.log(response.data);
     } catch (error) {
@@ -231,18 +233,18 @@ function SinglePost() {
   const updateCommentUnclap = async (commentId) => {
     try {
       const result = await axios.get(
-        `http://localhost:4000/api/comments/${commentId}`
+        `https://mediunbackend-1.onrender.com/api/comments/${commentId}`,
       );
       const updatedComment = result.data.data;
       let num = (updatedComment.clap -= 1);
       setComments((prevComments) =>
         prevComments.map((c) =>
-          c._id === updatedComment._id ? { ...c, clap: num } : c
-        )
+          c._id === updatedComment._id ? { ...c, clap: num } : c,
+        ),
       );
       const response = await axios.put(
-        `http://localhost:4000/api/comments/${updatedComment._id}`,
-        { clap: num }
+        `https://mediunbackend-1.onrender.com/api/comments/${updatedComment._id}`,
+        { clap: num },
       );
       console.log(response.data);
       console.log(response.data.data.clap);
@@ -253,7 +255,7 @@ function SinglePost() {
   const deleteComment = async (commentId) => {
     try {
       const response = await axios.delete(
-        `http://localhost:4000/api/comments/${commentId}`
+        `https://mediunbackend-1.onrender.com/api/comments/${commentId}`,
       );
       const data = response.data;
       console.log(data);
@@ -273,7 +275,10 @@ function SinglePost() {
         <div className="postAuthor">
           <div className="authorImg">
             {/* <img src={post.author_img} alt="" /> */}
-            <img src={`http://localhost:4000${post.author_img}`} alt="" />
+            <img
+              src={`https://mediunbackend-1.onrender.com${post.author_img}`}
+              alt=""
+            />
           </div>
           <div className="author">
             <h5>{`${post.first_name} ${post.last_name}`}</h5>
@@ -328,8 +333,7 @@ function SinglePost() {
                       <Popover.Body>
                         <Link
                           to={`/useredit/${post._id}`}
-                          className="popover-link"
-                        >
+                          className="popover-link">
                           <BsPencilSquare /> Edit Story
                         </Link>
                         <button onClick={deletePost} className="popover-btn">
@@ -340,8 +344,7 @@ function SinglePost() {
                         </Link>
                       </Popover.Body>
                     </Popover>
-                  }
-                >
+                  }>
                   <Link>
                     <HiDotsHorizontal />
                   </Link>
@@ -358,8 +361,7 @@ function SinglePost() {
                         </Link>
                       </Popover.Body>
                     </Popover>
-                  }
-                >
+                  }>
                   <Link>
                     <HiDotsHorizontal />
                   </Link>
@@ -388,8 +390,7 @@ function SinglePost() {
                       </Link>
                     </Popover.Body>
                   </Popover>
-                }
-              >
+                }>
                 <Link>
                   <HiDotsHorizontal />
                 </Link>
@@ -400,8 +401,7 @@ function SinglePost() {
         <Modal
           show={showCommentModal}
           onHide={closeCommentModal}
-          className="modal fade modal-right"
-        >
+          className="modal fade modal-right">
           <Modal.Header closeButton>
             <Modal.Title>Responses</Modal.Title>
           </Modal.Header>
@@ -410,7 +410,10 @@ function SinglePost() {
               <Form.Group controlId="commentText">
                 <Form.Label>
                   <span>
-                    <img src={`http://localhost:4000${user?.image}`} alt="" />
+                    <img
+                      src={`https://mediunbackend-1.onrender.com${user?.image}`}
+                      alt=""
+                    />
                     <h5>
                       {`${user?.first_name} ${user?.last_name}`.toUpperCase()}
                     </h5>
@@ -457,22 +460,19 @@ function SinglePost() {
                                   <BsPencilSquare /> Edit This Comment
                                 </Link>
                                 <Link
-                                  onClick={() => deleteComment(comment._id)}
-                                >
+                                  onClick={() => deleteComment(comment._id)}>
                                   Delete This Comment
                                 </Link>
                                 <Link
                                   onClick={() =>
                                     updateCommentUnclap(comment._id)
                                   }
-                                  className="popover-link"
-                                >
+                                  className="popover-link">
                                   Undo Comment Applause
                                 </Link>
                               </Popover.Body>
                             </Popover>
-                          }
-                        >
+                          }>
                           <Link>
                             <HiDotsHorizontal />
                           </Link>
@@ -488,14 +488,12 @@ function SinglePost() {
                                   onClick={() =>
                                     updateCommentUnclap(comment._id)
                                   }
-                                  className="popover-link"
-                                >
+                                  className="popover-link">
                                   Undo Comment Applause
                                 </Link>
                               </Popover.Body>
                             </Popover>
-                          }
-                        >
+                          }>
                           <Link>
                             <HiDotsHorizontal />
                           </Link>
@@ -509,8 +507,7 @@ function SinglePost() {
                     <div className="commentBottomRow">
                       <Link
                         onClick={() => updateCommentClap(comment._id)}
-                        className="commentClap"
-                      >
+                        className="commentClap">
                         <PiHandsClappingThin />
                         <span>{comment.clap}</span>
                       </Link>
@@ -529,7 +526,10 @@ function SinglePost() {
           </Modal.Body>
         </Modal>
         <div className="blogImg">
-          <img src={`http://localhost:4000${post.image}`} alt="" />
+          <img
+            src={`https://mediunbackend-1.onrender.com${post.image}`}
+            alt=""
+          />
         </div>
         <div className="blogBody">
           <p>{post.body}</p>
@@ -579,8 +579,7 @@ function SinglePost() {
                       <Popover.Body>
                         <Link
                           to={`/useredit/${post._id}`}
-                          className="popover-link"
-                        >
+                          className="popover-link">
                           <BsPencilSquare /> Edit Story
                         </Link>
                         <button onClick={deletePost} className="popover-btn">
@@ -591,8 +590,7 @@ function SinglePost() {
                         </Link>
                       </Popover.Body>
                     </Popover>
-                  }
-                >
+                  }>
                   <Link>
                     <HiDotsHorizontal />
                   </Link>
@@ -609,8 +607,7 @@ function SinglePost() {
                         </Link>
                       </Popover.Body>
                     </Popover>
-                  }
-                >
+                  }>
                   <Link>
                     <HiDotsHorizontal />
                   </Link>
@@ -639,8 +636,7 @@ function SinglePost() {
                       </Link>
                     </Popover.Body>
                   </Popover>
-                }
-              >
+                }>
                 <Link>
                   <HiDotsHorizontal />
                 </Link>
@@ -652,7 +648,10 @@ function SinglePost() {
       <div className="footColour">
         <div className="singlePost">
           <div className="aboutAuthor">
-            <img src={`http://localhost:4000${post.author_img}`} alt="" />
+            <img
+              src={`https://mediunbackend-1.onrender.com${post.author_img}`}
+              alt=""
+            />
             <div className="aboutAuthorFirst">
               <div className="left">
                 <h1>Written by {`${post.first_name} ${post.last_name}`}</h1>
@@ -683,17 +682,16 @@ function SinglePost() {
                   <Link
                     to={`/singlepost/${authorPosts._id}`}
                     key={index}
-                    className="moreFromPost"
-                  >
+                    className="moreFromPost">
                     <img
-                      src={`http://localhost:4000${authorPosts.image}`}
+                      src={`https://mediunbackend-1.onrender.com${authorPosts.image}`}
                       alt=""
                       className="postImg"
                     />
                     <div className="postAuthor">
                       <div className="authorImg">
                         <img
-                          src={`http://localhost:4000${authorPosts.author_img}`}
+                          src={`https://mediunbackend-1.onrender.com${authorPosts.author_img}`}
                           alt=""
                         />
                       </div>

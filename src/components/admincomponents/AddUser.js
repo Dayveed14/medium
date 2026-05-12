@@ -61,8 +61,8 @@ function AddUser() {
     } else {
       try {
         const resp = await axios.post(
-          "http://localhost:4000/api/users/",
-          formDataWithFile
+          "https://mediunbackend-1.onrender.com/api/users/",
+          formDataWithFile,
         );
         if (resp.data.status === 200) {
           setMessage("User Created Successfully");
@@ -179,8 +179,7 @@ function AddUser() {
             <div className="socialLinksEmail">
               <form
                 onClick={(e) => e.stopPropagation()}
-                onSubmit={handleSubmit}
-              >
+                onSubmit={handleSubmit}>
                 <h3>Create User</h3>
                 <div className="form-group">
                   <label>

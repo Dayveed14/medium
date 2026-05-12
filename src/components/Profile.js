@@ -1,5 +1,5 @@
 import UserNav from "./usercomponents/UserNav";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { css } from "@emotion/css";
@@ -22,18 +22,20 @@ function Profile() {
     const fetchData = async () => {
       try {
         const userResult = await axios.get(
-          `http://localhost:4000/api/users/${user._id}`
+          `https://mediunbackend-1.onrender.com/api/users/${user._id}`,
         );
         setUserProfile(userResult.data.data);
 
-        const postsResult = await axios.get("http://localhost:4000/api/posts");
+        const postsResult = await axios.get(
+          "https://mediunbackend-1.onrender.com/api/posts",
+        );
         const allPosts = postsResult.data.data;
 
         // Filter posts based on user's first name and last name
         const filteredPosts = allPosts.filter(
           (post) =>
             post.first_name === userResult.data.data.first_name &&
-            post.last_name === userResult.data.data.last_name
+            post.last_name === userResult.data.data.last_name,
         );
 
         setPosts(filteredPosts);
@@ -49,7 +51,7 @@ function Profile() {
   const formatDate = (createdAt) => {
     const options = { day: "numeric", month: "short" };
     return new Intl.DateTimeFormat("en-US", options).format(
-      new Date(createdAt)
+      new Date(createdAt),
     );
   };
   const formatTime = (createdAt) => {
@@ -60,7 +62,7 @@ function Profile() {
         hour12: false,
       };
       const formattedTime = new Intl.DateTimeFormat("en-US", options).format(
-        new Date(createdAt)
+        new Date(createdAt),
       );
       return formattedTime.toLowerCase();
     } catch (error) {
@@ -85,14 +87,13 @@ function Profile() {
               <Link
                 to={`/singlepost/${post._id}`}
                 key={post._id}
-                className="singleBlogs"
-              >
+                className="singleBlogs">
                 <div className="blogContent-left">
                   <div className="firstRow">
                     <span>
                       {/* <img src={post.author_img} alt="" /> */}
                       <img
-                        src={`http://localhost:4000${post.author_img}`}
+                        src={`https://mediunbackend-1.onrender.com${post.author_img}`}
                         alt=""
                       />
                     </span>
@@ -114,14 +115,20 @@ function Profile() {
                   </div>
                 </div>
                 <div className="blogContent-right">
-                  <img src={`http://localhost:4000${post.image}`} alt="" />
+                  <img
+                    src={`https://mediunbackend-1.onrender.com${post.image}`}
+                    alt=""
+                  />
                 </div>
               </Link>
             ))}
           </div>
           <div className="profileBody-right fixed">
             <div className=" fixed-content">
-              <img src={`http://localhost:4000${userProfile.image}`} alt="" />
+              <img
+                src={`https://mediunbackend-1.onrender.com${userProfile.image}`}
+                alt=""
+              />
               <h5>{`${userProfile.first_name} ${userProfile.last_name}`}</h5>
               <p>{userProfile.summary}</p>
               <Link className="seeMore" to={`/editprofile/${user._id}`}>

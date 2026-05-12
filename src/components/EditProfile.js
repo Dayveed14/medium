@@ -7,7 +7,7 @@ import UserNav from "./usercomponents/UserNav";
 
 function EditProfile() {
   const { userId } = useParams();
-  const [user, setUser] = useState({});
+  // const [user, setUser] = useState({});
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -26,12 +26,10 @@ function EditProfile() {
     const fetchData = async () => {
       try {
         const result = await axios.get(
-          `http://localhost:4000/api/users/${userId}`
+          `https://mediunbackend-1.onrender.com/api/users/${userId}`,
         );
-        const data = await result.data.data;
-        setUser(data);
+        const data = result.data.data; // removed redundant await
 
-        // Update formData based on fetched data
         setFormData({
           first_name: data.first_name,
           last_name: data.last_name,
@@ -40,8 +38,6 @@ function EditProfile() {
           summary: data.summary,
           password: data.password,
         });
-
-        console.log(result);
       } catch (error) {
         console.error("Error fetching data:", error.message);
       }
@@ -88,8 +84,8 @@ function EditProfile() {
     } else {
       try {
         const response = await axios.put(
-          `http://localhost:4000/api/users/editprofile/${userId}`,
-          formDataWithFile
+          `https://mediunbackend-1.onrender.com/api/users/editprofile/${userId}`,
+          formDataWithFile,
         );
         if (response.data.status === 200) {
           const data = await response.data;

@@ -14,7 +14,9 @@ function AdminContent() {
   useEffect(() => {
     const getPosts = async () => {
       try {
-        const result = await axios.get("http://localhost:4000/api/posts");
+        const result = await axios.get(
+          "https://mediunbackend-1.onrender.com/api/posts",
+        );
         const data = await result.data.data;
         console.log(result);
         setPosts(data);
@@ -25,7 +27,9 @@ function AdminContent() {
     };
     const getUsers = async () => {
       try {
-        const result = await axios.get("http://localhost:4000/api/users");
+        const result = await axios.get(
+          "https://mediunbackend-1.onrender.com/api/users",
+        );
         const data = await result.data.data;
         console.log(result);
         setTotalUsers(data.length);
@@ -39,14 +43,16 @@ function AdminContent() {
   }, []);
   const deletePost = async (postId) => {
     const confirmDelete = window.confirm(
-      "Are you sure you want to delete this post?"
+      "Are you sure you want to delete this post?",
     );
     if (!confirmDelete) {
       return;
     }
 
     try {
-      await axios.delete(`http://localhost:4000/api/posts/${postId}`);
+      await axios.delete(
+        `https://mediunbackend-1.onrender.com/api/posts/${postId}`,
+      );
       alert("Deleted");
       const updatedPosts = posts.filter((post) => post._id !== postId);
       setPosts(updatedPosts);
@@ -58,14 +64,16 @@ function AdminContent() {
 
   const deleteUser = async (userId) => {
     const confirmDelete = window.confirm(
-      "Are you sure you want to delete this user?"
+      "Are you sure you want to delete this user?",
     );
     if (!confirmDelete) {
       return;
     }
 
     try {
-      await axios.delete(`http://localhost:4000/api/users/${userId}`);
+      await axios.delete(
+        `https://mediunbackend-1.onrender.com/api/users/${userId}`,
+      );
       alert("Deleted");
       const updatedUsers = users.filter((user) => user._id !== userId);
       setUsers(updatedUsers);

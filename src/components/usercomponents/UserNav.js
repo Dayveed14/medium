@@ -12,7 +12,9 @@ import { BsFillPersonFill } from "react-icons/bs";
 
 function UserNav() {
   const user = JSON.parse(sessionStorage.getItem("user"));
-  const authorImage = user ? `http://localhost:4000${user.image}` : img1;
+  const authorImage = user
+    ? `https://mediunbackend-1.onrender.com${user.image}`
+    : img1;
   const navigate = useNavigate();
   const [showLoginOverlay, setShowLoginOverlay] = useState(false);
   const [showRegisterOverlay, setShowRegisterOverlay] = useState(false);
@@ -108,24 +110,21 @@ function UserNav() {
                   <div>
                     <Link
                       className="write mobilewrite"
-                      onClick={openLoginOverlay}
-                    >
+                      onClick={openLoginOverlay}>
                       <FaRegPenToSquare />
                       <span>Write</span>
                     </Link>
                     <Link
                       to="/"
                       className="popover-link"
-                      onClick={openLoginOverlay}
-                    >
+                      onClick={openLoginOverlay}>
                       Sign In
                     </Link>
                   </div>
                 )}
               </Popover.Body>
             </Popover>
-          }
-        >
+          }>
           <div className="dropdown">
             <Link className="user-dropdown">
               <img src={authorImage} alt="" />

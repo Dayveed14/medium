@@ -22,8 +22,8 @@ function AdminLogin() {
     } else {
       try {
         const response = await axios.post(
-          "http://localhost:4000/api/users/adminlogin",
-          formData
+          "https://mediunbackend-1.onrender.com/api/users/adminlogin",
+          formData,
         );
         if (response.data.status === 200) {
           alert("Login Successful");

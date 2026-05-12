@@ -43,8 +43,8 @@ const SignUpForm = () => {
     } else {
       try {
         const resp = await axios.post(
-          "http://localhost:4000/api/users/register",
-          formDataWithFile
+          "https://mediunbackend-1.onrender.com/api/users/register",
+          formDataWithFile,
         );
         if (resp.data.status === 200) {
           alert("User Registered Successfully");

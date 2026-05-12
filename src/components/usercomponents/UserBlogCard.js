@@ -23,7 +23,9 @@ function UserBlogCard() {
   useEffect(() => {
     const getPosts = async () => {
       try {
-        const result = await axios.get("http://localhost:4000/api/posts");
+        const result = await axios.get(
+          "https://mediunbackend-1.onrender.com/api/posts",
+        );
         const data = result.data.data;
         setPosts(data);
         setLoading(false);
@@ -38,7 +40,7 @@ function UserBlogCard() {
   const formatDate = (createdAt) => {
     const options = { day: "numeric", month: "short" };
     return new Intl.DateTimeFormat("en-US", options).format(
-      new Date(createdAt)
+      new Date(createdAt),
     );
   };
   const formatTime = (createdAt) => {
@@ -49,7 +51,7 @@ function UserBlogCard() {
         hour12: false,
       };
       const formattedTime = new Intl.DateTimeFormat("en-US", options).format(
-        new Date(createdAt)
+        new Date(createdAt),
       );
       return formattedTime.toLowerCase();
     } catch (error) {
@@ -61,20 +63,17 @@ function UserBlogCard() {
       <div className="tab-buttons">
         <button
           className={activeTab === 1 ? "active" : ""}
-          onClick={() => handleTabClick(1)}
-        >
+          onClick={() => handleTabClick(1)}>
           Tab 1
         </button>
         <button
           className={activeTab === 2 ? "active" : ""}
-          onClick={() => handleTabClick(2)}
-        >
+          onClick={() => handleTabClick(2)}>
           Tab 2
         </button>
         <button
           className={activeTab === 3 ? "active" : ""}
-          onClick={() => handleTabClick(3)}
-        >
+          onClick={() => handleTabClick(3)}>
           Tab 3
         </button>
       </div>
@@ -98,13 +97,15 @@ function UserBlogCard() {
           <Link
             to={`/singlepost/${post._id}`}
             key={post._id}
-            className="singleBlogs"
-          >
+            className="singleBlogs">
             <div className="blogContent-left">
               <div className="firstRow">
                 <span>
                   {/* <img src={post.author_img} alt="" /> */}
-                  <img src={`http://localhost:4000${post.author_img}`} alt="" />
+                  <img
+                    src={`https://mediunbackend-1.onrender.com${post.author_img}`}
+                    alt=""
+                  />
                 </span>
                 <h5>{`${post.first_name} ${post.last_name}`}</h5>
                 <p>{formatDate(post.createdAt)}</p>
@@ -124,7 +125,10 @@ function UserBlogCard() {
               </div>
             </div>
             <div className="blogContent-right">
-              <img src={`http://localhost:4000${post.image}`} alt="" />
+              <img
+                src={`https://mediunbackend-1.onrender.com${post.image}`}
+                alt=""
+              />
             </div>
           </Link>
         ))
